@@ -195,11 +195,14 @@ under `models/<dataset>/`.
 ## Testing
 
 ```powershell
-pytest -q
+python -m pytest -q
 ```
 
-Covers dataset contracts (shapes, target consistency, column roles, symptom encoding) and an
-end-to-end inference smoke test that every model returns a valid probability distribution.
+Run from the repo root, after `pip install -r requirements.txt`. Covers dataset contracts
+(shapes, target consistency, column roles, symptom encoding) and an end-to-end inference
+smoke test that every model returns a valid probability distribution. The inference smoke
+tests are skipped automatically if no trained models are found — run `python -m src.train`
+first to exercise them.
 
 ## Limitations & ethics
 
