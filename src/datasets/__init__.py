@@ -17,6 +17,11 @@ _LOADERS = {
 
 
 def load_dataset(slug: str) -> PreparedData:
+    """Load and prepare the dataset registered under ``slug``.
+
+    ``slug`` must be a key from ``src.config.DATASETS``. An unknown slug
+    raises ``KeyError`` listing the available slugs.
+    """
     if slug not in _LOADERS:
         raise KeyError(f"Unknown dataset '{slug}'. Available: {sorted(_LOADERS)}")
     return _LOADERS[slug]()
