@@ -75,4 +75,9 @@ def feature_specs_to_dicts(feature_specs) -> list[dict]:
 
 
 def is_trained(slug: str) -> bool:
+    """Return True when ``models/<slug>/metadata.json`` exists.
+
+    Training writes metadata after the preprocessor and models, so this
+    file is the signal that ``slug`` has a usable trained artifact set.
+    """
     return (model_dir(slug) / METADATA).exists()
