@@ -28,6 +28,11 @@ class LLMNotConfigured(RuntimeError):
 
 
 def is_configured() -> bool:
+    """Return True when ``GROQ_API_KEY`` is set in the environment.
+
+    Callers use this to skip the symptom chatbot and AI explanations
+    when no key is present, instead of raising ``LLMNotConfigured``.
+    """
     return bool(os.getenv("GROQ_API_KEY"))
 
 
